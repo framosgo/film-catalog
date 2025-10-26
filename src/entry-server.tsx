@@ -1,11 +1,14 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App'
+import { StaticRouter } from 'react-router'
+import { Router } from './router'
 
-export function render() {
+export function render({ url }: { url: string }) {
   return renderToString(
     <StrictMode>
-      <App />
+      <StaticRouter location={url}>
+        <Router />
+      </StaticRouter>
     </StrictMode>
   )
 }
