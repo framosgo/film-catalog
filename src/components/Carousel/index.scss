@@ -1,0 +1,94 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  &__wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+  }
+
+  &__arrow {
+    position: absolute;
+    top: calc(50% - (1.5rem / 2));
+    width: 1.5rem;
+    height: 1.5rem;
+    z-index: 1;
+    cursor: pointer;
+    display: block;
+    background: lightgrey;
+    border-radius: 50%;
+    border: none;
+
+    &:hover {
+      background: grey;
+    }
+
+    &--left {
+      left: -1.75rem;
+      padding-left: 0.5rem;
+
+      &::before {
+        content: ' ';
+        border-left: 2px solid #000;
+        border-bottom: 2px solid #000;
+        width: 0.5rem;
+        height: 0.5rem;
+        transform: rotate(45deg);
+        cursor: pointer;
+        display: block;
+
+        &:hover {
+          border-color: #fff;
+        }
+      }
+    }
+
+    &--right {
+      right: -1.75rem;
+      padding-right: 0.5rem;
+
+      &::before {
+        content: ' ';
+        border-right: 2px solid #000;
+        border-top: 2px solid #000;
+        width: 0.5rem;
+        height: 0.5rem;
+        transform: rotate(45deg);
+        cursor: pointer;
+        display: block;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    flex: 0 0 6rem;
+    height: 6rem;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
