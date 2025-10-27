@@ -1,26 +1,20 @@
 import { useRef } from 'react'
 import './index.scss'
 
-type CarouselProps = {
+type CarouselItem = {
+  id: number
   title: string
-  onClickItem: (id: string) => void
+  imageUrl?: string
 }
 
-export const Carousel = ({ title, onClickItem }: CarouselProps) => {
-  const scrollRef = useRef<HTMLDivElement>(null)
+type CarouselProps = {
+  title: string
+  onClickItem: (id: number) => void
+  items: CarouselItem[]
+}
 
-  const items = Array.from({ length: 15 }, (_, i) => (
-    <div
-      key={i}
-      className="carousel__item"
-      onClick={() => onClickItem(i.toString())}
-      style={{
-        backgroundColor: '#ccc',
-      }}
-    >
-      Item {i + 1}
-    </div>
-  ))
+export const Carousel = ({ title, onClickItem, items = [] }: CarouselProps) => {
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   const scroll = (direction: 'left' | 'right') => {
     const el = scrollRef.current
@@ -57,7 +51,18 @@ export const Carousel = ({ title, onClickItem }: CarouselProps) => {
         />
 
         <div className="carousel__content" ref={scrollRef}>
-          {items}
+          {items.map(({ id, title, imageUrl }) => (
+            <img
+              key={id}
+              className="carousel__item"
+              onClick={() => onClickItem(id)}
+              src={imageUrl}
+              style={{
+                backgroundColor: '#ccc',
+              }}
+              alt={title}
+            />
+          ))}
         </div>
 
         <button

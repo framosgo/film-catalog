@@ -3,12 +3,17 @@ import { hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { Router } from './router'
 import './index.scss'
+import { AppProvider, type AppContextType } from './contexts/AppContext'
+
+const ssrData: AppContextType = window.__SSR_DATA__ || {}
 
 hydrateRoot(
   document.getElementById('root') as HTMLElement,
   <StrictMode>
-    <BrowserRouter>
-      <Router />
-    </BrowserRouter>
+    <AppProvider value={ssrData}>
+      <BrowserRouter>
+        <Router />
+      </BrowserRouter>
+    </AppProvider>
   </StrictMode>
 )

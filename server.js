@@ -2,11 +2,38 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
+import dotenv from 'dotenv'
+dotenv.config()
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const isProduction = process.env.NODE_ENV === 'production'
 const base = process.env.VITE_BASE || '/'
 const port = process.env.PORT || 5173
+
+function minimizeMovieData(movies) {
+  return movies.map((movie) => ({
+    id: movie.id,
+    title: movie.title,
+    imageUrl: movie.poster_path
+      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+      : undefined,
+  }))
+}
+
+async function tmdbFetch(endpoint) {
+  const response = await fetch(
+    `https://api.themoviedb.org/3${endpoint}?language=en-US`,
+    {
+      method: 'GET',
+      headers: {
+        accept: 'application/json',
+        Authorization: `Bearer ${process.env.VITE_TMDB_READ_ACCESS_TOKEN}`,
+      },
+    }
+  )
+  const { results } = await response.json()
+  return results
+}
 
 async function createServer() {
   const app = express()
@@ -43,9 +70,35 @@ async function createServer() {
         ? await import('./dist/server/entry-server.js')
         : await vite.ssrLoadModule('/src/entry-server.tsx')
 
-      const appHtml = await render(url)
+      let serverData = {}
+      if (url === base) {
+        const [popularFilms, topRatedFilms, upcomingFilms] = await Promise.all([
+          tmdbFetch('/movie/popular'),
+          tmdbFetch('/movie/top_rated'),
+          tmdbFetch('/movie/upcoming'),
+        ]).then((results) => results.map(minimizeMovieData))
+        serverData = {
+          popularFilms,
+          topRatedFilms,
+          upcomingFilms,
+        }
+      }
 
-      const html = template.replace(`<!--ssr-outlet-->`, () => appHtml)
+      const appHtml = await render(url, {
+        serverData,
+      })
+
+      const serializedData = JSON.stringify(serverData || {}).replace(
+        /</g,
+        '\\u003c'
+      )
+
+      const html = template
+        .replace(`<!--ssr-outlet-->`, () => appHtml)
+        .replace(
+          '</body>',
+          `<script>window.__SSR_DATA__ = ${serializedData}</script></body>`
+        )
 
       res.status(200).set({ 'Content-Type': 'text/html' }).end(html)
     } catch (e) {
