@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BackHomeLink > matches snapshot 1`] = `
+<DocumentFragment>
+  <a
+    data-discover="true"
+    href="/"
+  >
+    Back to Home
+  </a>
+</DocumentFragment>
+`;

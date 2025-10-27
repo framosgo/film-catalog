@@ -1,11 +1,6 @@
-import { useRef } from 'react'
+import type { CarouselItem } from '../../types/carousel'
+import { useScrollCarousel } from './hooks/useScrollCarousel'
 import './index.scss'
-
-type CarouselItem = {
-  id: number
-  title: string
-  imageUrl?: string
-}
 
 type CarouselProps = {
   title: string
@@ -14,37 +9,14 @@ type CarouselProps = {
 }
 
 export const Carousel = ({ title, onClickItem, items = [] }: CarouselProps) => {
-  const scrollRef = useRef<HTMLDivElement>(null)
-
-  const scroll = (direction: 'left' | 'right') => {
-    const el = scrollRef.current
-    if (!el) return
-
-    const { scrollLeft, clientWidth, scrollWidth } = el
-    const scrollAmount = direction === 'left' ? -clientWidth : clientWidth
-
-    if (direction === 'right') {
-      // From the end to the beginning
-      if (scrollLeft + clientWidth >= scrollWidth - 5) {
-        el.scrollTo({ left: 0, behavior: 'smooth' })
-      } else {
-        el.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-      }
-    } else {
-      // From the beginning to the end
-      if (scrollLeft <= 5) {
-        el.scrollTo({ left: scrollWidth, behavior: 'smooth' })
-      } else {
-        el.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-      }
-    }
-  }
+  const { scrollRef, scroll } = useScrollCarousel()
 
   return (
     <div className="carousel">
       <h3>{title}</h3>
       <div className="carousel__wrapper">
         <button
+          data-testid="carousel__arrow--left"
           className="carousel__arrow carousel__arrow--left"
           aria-label="Scroll left"
           onClick={() => scroll('left')}
@@ -57,15 +29,13 @@ export const Carousel = ({ title, onClickItem, items = [] }: CarouselProps) => {
               className="carousel__item"
               onClick={() => onClickItem(id)}
               src={imageUrl}
-              style={{
-                backgroundColor: '#ccc',
-              }}
               alt={title}
             />
           ))}
         </div>
 
         <button
+          data-testid="carousel__arrow--right"
           className="carousel__arrow carousel__arrow--right"
           aria-label="Scroll right"
           onClick={() => scroll('right')}

@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Layout > matches snapshot 1`] = `
+<DocumentFragment>
+  <header>
+    <h1>
+      Film Catalog
+    </h1>
+  </header>
+  <main>
+    <div>
+      Outlet Content
+    </div>
+  </main>
+  <footer>
+    <p>
+      © 2025 Film Catalog
+    </p>
+  </footer>
+</DocumentFragment>
+`;

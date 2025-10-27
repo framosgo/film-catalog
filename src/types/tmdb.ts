@@ -1,9 +1,3 @@
-declare global {
-  interface Window {
-    __SSR_DATA__: AppContextType
-  }
-}
-
 export type CategoryMovie = 'popular' | 'top_rated' | 'upcoming'
 
 export type Film = {
@@ -27,11 +21,4 @@ export type Movie = {
   video: boolean
   vote_average: number
   vote_count: number
-}
-
-export type Paged<T> = {
-  page: number
-  results: T[]
-  total_pages: number
-  total_results: number
 }

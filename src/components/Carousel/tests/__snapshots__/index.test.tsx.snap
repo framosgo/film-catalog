@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Carousel > matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="carousel"
+  >
+    <h3>
+      Snapshot Carousel
+    </h3>
+    <div
+      class="carousel__wrapper"
+    >
+      <button
+        aria-label="Scroll left"
+        class="carousel__arrow carousel__arrow--left"
+        data-testid="carousel__arrow--left"
+      />
+      <div
+        class="carousel__content"
+      >
+        <img
+          alt="Item 1"
+          class="carousel__item"
+          src="url1"
+        />
+        <img
+          alt="Item 2"
+          class="carousel__item"
+          src="url2"
+        />
+      </div>
+      <button
+        aria-label="Scroll right"
+        class="carousel__arrow carousel__arrow--right"
+        data-testid="carousel__arrow--right"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;

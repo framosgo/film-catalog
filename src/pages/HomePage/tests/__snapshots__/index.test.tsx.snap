@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HomePage > matches snapshot 1`] = `
+<DocumentFragment>
+  <h2>
+    Welcome to the Film Catalog Page
+  </h2>
+  <p>
+    Explore a wide range of films and their details.
+  </p>
+  <div
+    data-testid="film-catalog"
+  />
+</DocumentFragment>
+`;
