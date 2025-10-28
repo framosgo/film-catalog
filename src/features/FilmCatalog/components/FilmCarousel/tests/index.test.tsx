@@ -19,8 +19,10 @@ vi.mock('react-router', async () => {
 
 import { useNavigate } from 'react-router'
 import { useGetFilmsByCategory } from '../../../hooks'
+import type { CategoryMovie } from '../../../../../types'
 
 describe('FilmCarousel', () => {
+  const DEFAULT_CATEGORY: CategoryMovie = 'popular'
   const mockNavigate = vi.fn()
 
   beforeEach(() => {
@@ -40,7 +42,7 @@ describe('FilmCarousel', () => {
       <MemoryRouter>
         <FilmCarousel
           title="Popular Films"
-          category="popular"
+          category={DEFAULT_CATEGORY}
           preloadedFilms={preloadedFilms}
         />
       </MemoryRouter>
@@ -78,7 +80,7 @@ describe('FilmCarousel', () => {
       <MemoryRouter>
         <FilmCarousel
           title="Upcoming"
-          category="upcoming"
+          category={DEFAULT_CATEGORY}
           preloadedFilms={preloadedFilms}
         />
       </MemoryRouter>
@@ -87,7 +89,9 @@ describe('FilmCarousel', () => {
     fireEvent.click(screen.getByAltText('Oppenheimer'))
 
     expect(mockNavigate).toHaveBeenCalledWith({
-      pathname: ROUTES.filmDetailsByID.replace(':id', '42'),
+      pathname: ROUTES.filmByCategoryAndId
+        .replace(':category', DEFAULT_CATEGORY)
+        .replace(':id', '42'),
     })
   })
 })

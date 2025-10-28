@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { Router } from './router'
-import './index.scss'
+import './styles/base.scss'
 import { AppProvider, type AppContextType } from './contexts/AppContext'
 
 const ssrData: AppContextType = window.__SSR_DATA__ || {}

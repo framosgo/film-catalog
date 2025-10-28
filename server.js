@@ -86,7 +86,7 @@ async function createServer() {
           upcomingFilms,
         }
       } else if (url.startsWith(`${base}films/`)) {
-        const filmId = url.replace(`${base}films/`, '').split('/')[0]
+        const [, filmId] = url.replace(`${base}films/`, '').split('/')
         const response = await fetch(
           `https://api.themoviedb.org/3/movie/${filmId}?language=en-US`,
           {

@@ -26,7 +26,7 @@ export const FilmDetails = () => {
       <div className="film-details__info">
         <h2 className="film-details__title">{filmData.title}</h2>
         <p className="film-details__overview">{filmData.overview}</p>
-        <button className="film-details__back-button" onClick={() => {}}>
+        <button className="film-details__button" onClick={() => {}}>
           Add to wishlist
         </button>
       </div>
@@ -36,5 +36,9 @@ export const FilmDetails = () => {
   )
   if (!filmData) return null
 
-  return <section className="film-details">{content}</section>
+  return (
+    <section className={`film-details film-details--${params.category}`}>
+      {content}
+    </section>
+  )
 }

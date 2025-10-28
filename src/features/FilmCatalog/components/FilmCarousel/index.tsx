@@ -25,7 +25,9 @@ export const FilmCarousel = ({
       items={preloadedFilms ?? films}
       onClickItem={(id: number) =>
         navigate({
-          pathname: ROUTES.filmDetailsByID.replace(':id', id.toString()),
+          pathname: ROUTES.filmByCategoryAndId
+            .replace(':category', category)
+            .replace(':id', id.toString()),
         })
       }
     />
