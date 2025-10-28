@@ -90,7 +90,7 @@ src/
 ├─ utils/                 # Helpers and transformations
 ├─ entry-client.tsx       # Client-side entry point
 ├─ entry-server.tsx       # Server-side entry point (SSR)
-server.tsx                # Server with Express to support SSR
+server.ts                 # Server with Express to support SSR
 
 ```
 
