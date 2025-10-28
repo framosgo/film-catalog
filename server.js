@@ -73,7 +73,7 @@ async function createServer() {
 
       let serverData = {}
       if (url === base) {
-        const [popularFilms, topRatedFilms, upcomingFilms] = await Promise.all([
+        const [popular, top_rated, upcoming] = await Promise.all([
           tmdbFetch('/movie/popular'),
           tmdbFetch('/movie/top_rated'),
           tmdbFetch('/movie/upcoming'),
@@ -81,9 +81,9 @@ async function createServer() {
           results.map((response) => response.map(minimizeMovieData))
         )
         serverData = {
-          popularFilms,
-          topRatedFilms,
-          upcomingFilms,
+          popular,
+          top_rated,
+          upcoming,
         }
       } else if (url.startsWith(`${base}films/`)) {
         const [, filmId] = url.replace(`${base}films/`, '').split('/')

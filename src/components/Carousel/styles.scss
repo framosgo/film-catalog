@@ -11,23 +11,26 @@
 
   &__arrow {
     position: absolute;
-    top: calc(50% - (1.5rem / 2));
-    width: 1.5rem;
-    height: 1.5rem;
+    top: calc(50% - (2rem / 2));
+    width: 2rem;
+    height: 2rem;
     z-index: 1;
     cursor: pointer;
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background: lightgrey;
     border-radius: 50%;
     border: none;
+    padding: 0;
 
     &:hover {
       background: grey;
     }
 
     &--left {
-      left: -1.75rem;
-      padding-left: 0.5rem;
+      left: -2rem;
+      padding-left: 0.25rem;
 
       &::before {
         content: ' ';
@@ -46,8 +49,8 @@
     }
 
     &--right {
-      right: -1.75rem;
-      padding-right: 0.5rem;
+      right: -2rem;
+      padding-right: 0.25rem;
 
       &::before {
         content: ' ';
@@ -70,7 +73,7 @@
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x proximity;
-    padding: 0.25rem;
+    padding: 0.5rem;
 
     &::-webkit-scrollbar {
       display: none;

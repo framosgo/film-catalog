@@ -1,24 +1,28 @@
-import { useEffect, useState } from 'react'
-import type { FilmDetails } from '../../../types'
+import { useEffect } from 'react'
 import { getMovieById } from '../api'
 import { transformMovieToFilmDetails } from '../../../utils/transforms'
+import { useAppContext } from '../../../contexts/AppContext'
 
-export const useGetFilmDetailsById = (
-  id: string,
-  hasPreloadedData: boolean
-) => {
-  const [filmDetails, setFilmDetails] = useState<FilmDetails | null>(null)
+export const useGetFilmDetailsById = (id: string) => {
+  const { filmDetails, setFilmDetails } = useAppContext()
+
+  const isNewFilmId = filmDetails?.id.toString() !== id
 
   useEffect(() => {
-    if (!hasPreloadedData) {
-      const getFilms = async () => {
+    if (!filmDetails || isNewFilmId) {
+      const requestFilmDetails = async () => {
         const data = await getMovieById(id)
-        setFilmDetails(transformMovieToFilmDetails(data))
+        if (data) {
+          const filmDetailsData = transformMovieToFilmDetails(data)
+          if (filmDetailsData) {
+            setFilmDetails(filmDetailsData)
+          }
+        }
       }
 
-      getFilms()
+      requestFilmDetails()
     }
-  }, [id, hasPreloadedData])
+  }, [id, filmDetails, setFilmDetails, isNewFilmId])
 
-  return { filmDetails }
+  return { filmDetails: isNewFilmId ? undefined : filmDetails }
 }

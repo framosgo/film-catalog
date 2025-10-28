@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { useParams } from 'react-router'
 import { FilmDetails } from '..'
 import { useGetFilmDetailsById } from '../hooks'
-import { useAppContext } from '../../../contexts/AppContext'
+import { useWishlist } from '../../../contexts/WishListContext'
 
 vi.mock('react-router', () => ({
   useParams: vi.fn(),
@@ -12,27 +12,33 @@ vi.mock('../hooks', () => ({
   useGetFilmDetailsById: vi.fn(),
 }))
 
-vi.mock('../../../contexts/AppContext', () => ({
-  useAppContext: vi.fn(),
+vi.mock('../../../contexts/WishListContext', () => ({
+  useWishlist: vi.fn(),
 }))
 
 describe('FilmDetails', () => {
+  const mockAdd = vi.fn()
+  const mockRemove = vi.fn()
+
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(useParams).mockReturnValue({ id: '550', category: 'popular' })
+    vi.mocked(useWishlist).mockReturnValue({
+      wishlistIds: new Set(),
+      addToWishlist: mockAdd,
+      removeFromWishlist: mockRemove,
+      isInWishlist: vi.fn().mockReturnValue(false),
+    })
   })
 
-  it('renders preloaded (SSR) film details correctly', () => {
-    vi.mocked(useParams).mockReturnValue({ id: '550' })
-    vi.mocked(useAppContext).mockReturnValue({
+  it('renders film details correctly', () => {
+    vi.mocked(useGetFilmDetailsById).mockReturnValue({
       filmDetails: {
         id: 550,
         title: 'Fight Club',
         overview: 'An insomniac meets a soap salesman.',
         imageUrl: 'https://image.tmdb.org/t/p/w500/fightclub.jpg',
       },
-    })
-    vi.mocked(useGetFilmDetailsById).mockReturnValue({
-      filmDetails: null,
     })
 
     render(<FilmDetails />)
@@ -48,39 +54,87 @@ describe('FilmDetails', () => {
     ).toBeInTheDocument()
   })
 
-  it('renders fetched film details when SSR data does not match params', () => {
-    vi.mocked(useParams).mockReturnValue({ id: '123' })
-    vi.mocked(useAppContext).mockReturnValue({
-      filmDetails: {
-        id: 550,
-        title: 'Old Film',
-        overview: 'old',
-        imageUrl: '',
-      },
+  it('renders "Remove from wishlist" when already wishlisted', () => {
+    vi.mocked(useWishlist).mockReturnValue({
+      wishlistIds: new Set(),
+      addToWishlist: mockAdd,
+      removeFromWishlist: mockRemove,
+      isInWishlist: vi.fn().mockReturnValue(true),
     })
     vi.mocked(useGetFilmDetailsById).mockReturnValue({
       filmDetails: {
-        id: 123,
-        title: 'New Movie',
-        overview: 'A great movie.',
-        imageUrl: 'https://image.tmdb.org/t/p/w500/new.jpg',
+        id: 550,
+        title: 'Fight Club',
+        overview: 'An insomniac meets a soap salesman.',
+        imageUrl: 'https://image.tmdb.org/t/p/w500/fightclub.jpg',
       },
     })
 
     render(<FilmDetails />)
 
-    expect(screen.getByText('New Movie')).toBeInTheDocument()
-    expect(screen.getByText('A great movie.')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Remove from wishlist/i })
+    ).toBeInTheDocument()
   })
 
-  it('renders nothing if no film data is available', () => {
-    vi.mocked(useParams).mockReturnValue({ id: '999' })
-    vi.mocked(useAppContext).mockReturnValue({ filmDetails: undefined })
-    vi.mocked(useGetFilmDetailsById).mockReturnValue({ filmDetails: null })
+  it('calls addToWishlist when clicking "Add to wishlist"', () => {
+    vi.mocked(useGetFilmDetailsById).mockReturnValue({
+      filmDetails: {
+        id: 550,
+        title: 'Fight Club',
+        overview: 'An insomniac meets a soap salesman.',
+        imageUrl: 'https://image.tmdb.org/t/p/w500/fightclub.jpg',
+      },
+    })
 
     render(<FilmDetails />)
 
-    expect(screen.queryByRole('img')).not.toBeInTheDocument()
-    expect(screen.queryByText(/Add to wishlist/i)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button'))
+    expect(mockAdd).toHaveBeenCalledWith('550')
+  })
+
+  it('calls removeFromWishlist when clicking "Remove from wishlist"', () => {
+    vi.mocked(useWishlist).mockReturnValue({
+      wishlistIds: new Set(),
+      addToWishlist: mockAdd,
+      removeFromWishlist: mockRemove,
+      isInWishlist: vi.fn().mockReturnValue(true),
+    })
+    vi.mocked(useGetFilmDetailsById).mockReturnValue({
+      filmDetails: {
+        id: 550,
+        title: 'Fight Club',
+        overview: 'An insomniac meets a soap salesman.',
+        imageUrl: 'https://image.tmdb.org/t/p/w500/fightclub.jpg',
+      },
+    })
+
+    render(<FilmDetails />)
+
+    fireEvent.click(screen.getByRole('button'))
+    expect(mockRemove).toHaveBeenCalledWith('550')
+  })
+
+  it('renders nothing if filmDetails is not available', () => {
+    vi.mocked(useGetFilmDetailsById).mockReturnValue({ filmDetails: undefined })
+
+    const { container } = render(<FilmDetails />)
+    expect(container.firstChild).toBeNull()
+  })
+
+  it('applies category-based class name', () => {
+    vi.mocked(useGetFilmDetailsById).mockReturnValue({
+      filmDetails: {
+        id: 550,
+        title: 'Fight Club',
+        overview: 'An insomniac meets a soap salesman.',
+        imageUrl: 'https://image.tmdb.org/t/p/w500/fightclub.jpg',
+      },
+    })
+
+    const { container } = render(<FilmDetails />)
+    const section = container.querySelector('section')
+
+    expect(section).toHaveClass('film-details--popular')
   })
 })

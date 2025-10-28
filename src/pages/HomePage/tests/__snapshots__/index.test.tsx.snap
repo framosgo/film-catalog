@@ -8,8 +8,19 @@ exports[`HomePage > matches snapshot 1`] = `
   <p>
     Explore a wide range of films and their details.
   </p>
+  <section>
+    <div
+      data-testid="film-carousel"
+    />
+    <div
+      data-testid="film-carousel"
+    />
+    <div
+      data-testid="film-carousel"
+    />
+  </section>
   <div
-    data-testid="film-catalog"
+    data-testid="film-wishlist"
   />
 </DocumentFragment>
 `;

@@ -1,10 +1,10 @@
 import type { CarouselItem } from '../../types/carousel'
 import { useScrollCarousel } from './hooks/useScrollCarousel'
-import './index.scss'
+import './styles.scss'
 
 type CarouselProps = {
   title: string
-  onClickItem: (id: number) => void
+  onClickItem?: (id: number) => void
   items: CarouselItem[]
 }
 
@@ -27,7 +27,7 @@ export const Carousel = ({ title, onClickItem, items = [] }: CarouselProps) => {
             <img
               key={id}
               className="carousel__item"
-              onClick={() => onClickItem(id)}
+              onClick={() => onClickItem?.(id)}
               src={imageUrl}
               alt={title}
             />

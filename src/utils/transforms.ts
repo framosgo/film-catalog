@@ -13,8 +13,8 @@ export const transformMoviesToFilms = (movies: Movie[]): Film[] =>
 
 export const transformMovieToFilmDetails = (
   movie?: Movie
-): FilmDetails | null => {
-  if (!movie) return null
+): FilmDetails | undefined => {
+  if (!movie) return undefined
 
   return {
     ...transformMovieToFilm(movie),

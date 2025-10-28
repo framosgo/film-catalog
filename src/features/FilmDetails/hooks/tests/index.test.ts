@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react'
 import { useGetFilmDetailsById } from '..'
 import { getMovieById } from '../../api'
 import { transformMovieToFilmDetails } from '../../../../utils/transforms'
+import { useAppContext } from '../../../../contexts/AppContext'
 import type { FilmDetails, Movie } from '../../../../types'
 
 vi.mock('../../api', () => ({
@@ -10,6 +11,10 @@ vi.mock('../../api', () => ({
 
 vi.mock('../../../../utils/transforms', () => ({
   transformMovieToFilmDetails: vi.fn(),
+}))
+
+vi.mock('../../../../contexts/AppContext', () => ({
+  useAppContext: vi.fn(),
 }))
 
 describe('useGetFilmDetailsById', () => {
@@ -22,43 +27,80 @@ describe('useGetFilmDetailsById', () => {
     imageUrl: '/poster.jpg',
   }
 
+  const mockSetFilmDetails = vi.fn()
+
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('should fetch and set film details when no preloaded data is provided', async () => {
+  it('should fetch and set film details when there is no filmDetails or the ID is new', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setCategoryFilms: vi.fn(),
+      filmDetails: undefined,
+      setFilmDetails: mockSetFilmDetails,
+    })
+
     vi.mocked(getMovieById).mockResolvedValue(mockMovieData)
     vi.mocked(transformMovieToFilmDetails).mockReturnValue(mockFilmDetails)
 
-    const { result } = renderHook(() => useGetFilmDetailsById(mockId, false))
+    const { result } = renderHook(() => useGetFilmDetailsById(mockId))
 
-    expect(result.current.filmDetails).toBeNull()
+    expect(result.current.filmDetails).toBeUndefined()
 
     await waitFor(() => {
-      expect(result.current.filmDetails).toEqual(mockFilmDetails)
+      expect(mockSetFilmDetails).toHaveBeenCalledWith(mockFilmDetails)
     })
 
     expect(getMovieById).toHaveBeenCalledWith(mockId)
     expect(transformMovieToFilmDetails).toHaveBeenCalledWith(mockMovieData)
   })
 
-  it('should not fetch if hasPreloadedData is true', async () => {
-    const { result } = renderHook(() => useGetFilmDetailsById(mockId, true))
-
-    expect(result.current.filmDetails).toBeNull()
-    expect(getMovieById).not.toHaveBeenCalled()
-    expect(transformMovieToFilmDetails).not.toHaveBeenCalled()
-  })
-
-  it('should handle API errors gracefully', async () => {
-    vi.mocked(getMovieById).mockResolvedValue(undefined)
-
-    const { result } = renderHook(() => useGetFilmDetailsById(mockId, false))
-
-    await waitFor(() => {
-      expect(result.current.filmDetails).toBeNull()
+  it('should not fetch when filmDetails already matches the given ID', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setCategoryFilms: vi.fn(),
+      filmDetails: mockFilmDetails,
+      setFilmDetails: mockSetFilmDetails,
     })
 
-    expect(getMovieById).toHaveBeenCalledWith(mockId)
+    const { result } = renderHook(() => useGetFilmDetailsById('123'))
+
+    expect(result.current.filmDetails).toEqual(mockFilmDetails)
+    expect(getMovieById).not.toHaveBeenCalled()
+    expect(mockSetFilmDetails).not.toHaveBeenCalled()
+  })
+
+  it('should fetch if filmDetails exists but has a different ID', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setCategoryFilms: vi.fn(),
+      filmDetails: { ...mockFilmDetails, id: 999 },
+      setFilmDetails: mockSetFilmDetails,
+    })
+
+    vi.mocked(getMovieById).mockResolvedValue(mockMovieData)
+    vi.mocked(transformMovieToFilmDetails).mockReturnValue(mockFilmDetails)
+
+    const { result } = renderHook(() => useGetFilmDetailsById('123'))
+
+    expect(result.current.filmDetails).toBeUndefined()
+
+    await waitFor(() => {
+      expect(mockSetFilmDetails).toHaveBeenCalledWith(mockFilmDetails)
+    })
+  })
+
+  it('should handle missing API data gracefully', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setCategoryFilms: vi.fn(),
+      filmDetails: undefined,
+      setFilmDetails: mockSetFilmDetails,
+    })
+
+    vi.mocked(getMovieById).mockResolvedValue(undefined)
+
+    renderHook(() => useGetFilmDetailsById(mockId))
+
+    await waitFor(() => {
+      expect(mockSetFilmDetails).not.toHaveBeenCalled()
+    })
   })
 })

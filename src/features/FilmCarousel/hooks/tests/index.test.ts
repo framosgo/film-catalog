@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react'
 import { useGetFilmsByCategory } from '..'
 import { getMoviesByCategory } from '../../api'
 import { transformMoviesToFilms } from '../../../../utils/transforms'
+import { useAppContext } from '../../../../contexts/AppContext'
 import type { CategoryMovie, Film, Movie } from '../../../../types'
 
 vi.mock('../../api', () => ({
@@ -10,6 +11,10 @@ vi.mock('../../api', () => ({
 
 vi.mock('../../../../utils/transforms', () => ({
   transformMoviesToFilms: vi.fn(),
+}))
+
+vi.mock('../../../../contexts/AppContext', () => ({
+  useAppContext: vi.fn(),
 }))
 
 describe('useGetFilmsByCategory', () => {
@@ -22,46 +27,60 @@ describe('useGetFilmsByCategory', () => {
     { id: 1, title: 'Inception', imageUrl: '/inception.jpg' },
     { id: 2, title: 'Interstellar', imageUrl: '/interstellar.jpg' },
   ]
+  const mockSetCategoryFilms = vi.fn()
 
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('should not fetch movies if hasPreloadedData is true', async () => {
-    const { result } = renderHook(() =>
-      useGetFilmsByCategory(mockCategory, true)
-    )
+  it('should return stored films if category is already in context', () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setFilmDetails: vi.fn(),
+      popular: mockTransformedFilms,
+      setCategoryFilms: mockSetCategoryFilms,
+    })
 
-    expect(result.current.films).toEqual([])
+    const { result } = renderHook(() => useGetFilmsByCategory(mockCategory))
+
+    expect(result.current.films).toEqual(mockTransformedFilms)
     expect(getMoviesByCategory).not.toHaveBeenCalled()
+    expect(mockSetCategoryFilms).not.toHaveBeenCalled()
   })
 
-  it('should fetch and transform movies when hasPreloadedData is false', async () => {
+  it('should fetch and store films if category is not in context', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setFilmDetails: vi.fn(),
+      setCategoryFilms: mockSetCategoryFilms,
+    })
     vi.mocked(getMoviesByCategory).mockResolvedValue(mockMovies)
     vi.mocked(transformMoviesToFilms).mockReturnValue(mockTransformedFilms)
 
-    const { result } = renderHook(() =>
-      useGetFilmsByCategory(mockCategory, false)
-    )
+    const { result } = renderHook(() => useGetFilmsByCategory(mockCategory))
+
+    expect(result.current.films).toEqual([])
 
     await waitFor(() => {
-      expect(result.current.films).toEqual(mockTransformedFilms)
+      expect(mockSetCategoryFilms).toHaveBeenCalledWith(
+        mockCategory,
+        mockTransformedFilms
+      )
     })
-
-    expect(getMoviesByCategory).toHaveBeenCalledWith(mockCategory)
-    expect(transformMoviesToFilms).toHaveBeenCalledWith(mockMovies)
   })
 
   it('should handle API errors gracefully', async () => {
+    vi.mocked(useAppContext).mockReturnValue({
+      setFilmDetails: vi.fn(),
+      setCategoryFilms: mockSetCategoryFilms,
+    })
     vi.mocked(getMoviesByCategory).mockResolvedValue([])
     vi.mocked(transformMoviesToFilms).mockReturnValue([])
 
-    const { result } = renderHook(() =>
-      useGetFilmsByCategory(mockCategory, false)
-    )
+    const { result } = renderHook(() => useGetFilmsByCategory(mockCategory))
+
+    expect(result.current.films).toEqual([])
 
     await waitFor(() => {
-      expect(result.current.films).toEqual([])
+      expect(mockSetCategoryFilms).not.toHaveBeenCalled()
     })
   })
 })

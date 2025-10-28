@@ -1,8 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import { HomePage } from '..'
 
-vi.mock('../../../features/FilmCatalog', () => ({
-  FilmCatalog: () => <div data-testid="film-catalog" />,
+vi.mock('../../../features/FilmCarousel', () => ({
+  FilmCarousel: () => <div data-testid="film-carousel" />,
+}))
+
+vi.mock('../../../features/FilmWishlist', () => ({
+  FilmWishlist: () => <div data-testid="film-wishlist" />,
 }))
 
 describe('HomePage', () => {
@@ -15,7 +19,7 @@ describe('HomePage', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('renders heading, paragraph, and FilmCatalog', () => {
+  it('renders heading, paragraph, and its features', () => {
     render(<HomePage />)
 
     expect(screen.getByText('Film Catalog')).toBeInTheDocument()
@@ -24,6 +28,7 @@ describe('HomePage', () => {
       screen.getByText('Explore a wide range of films and their details.')
     ).toBeInTheDocument()
 
-    expect(screen.getByTestId('film-catalog')).toBeInTheDocument()
+    expect(screen.getAllByTestId('film-carousel')).toHaveLength(3)
+    expect(screen.getByTestId('film-wishlist')).toBeInTheDocument()
   })
 })

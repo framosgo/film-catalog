@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FilmWishlist > matches snapshot when wishlist has items 1`] = `
+<DocumentFragment>
+  <section
+    class="film-catalog"
+  >
+    <div
+      class="carousel"
+    >
+      <h3>
+        Wishlist
+      </h3>
+      <div
+        class="carousel__wrapper"
+      >
+        <button
+          aria-label="Scroll left"
+          class="carousel__arrow carousel__arrow--left"
+          data-testid="carousel__arrow--left"
+        />
+        <div
+          class="carousel__content"
+        >
+          <img
+            alt="Inception"
+            class="carousel__item"
+            src="/inception.jpg"
+          />
+          <img
+            alt="Interstellar"
+            class="carousel__item"
+            src="/interstellar.jpg"
+          />
+        </div>
+        <button
+          aria-label="Scroll right"
+          class="carousel__arrow carousel__arrow--right"
+          data-testid="carousel__arrow--right"
+        />
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
