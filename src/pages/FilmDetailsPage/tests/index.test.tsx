@@ -29,9 +29,6 @@ describe('FilmDetailsPage', () => {
   it('renders all components correctly', () => {
     renderComponent()
 
-    expect(
-      screen.getByText('Welcome to the Film Details Page')
-    ).toBeInTheDocument()
     expect(screen.getByTestId('mock-back-home')).toBeInTheDocument()
     expect(screen.getByTestId('mock-film-details')).toBeInTheDocument()
   })

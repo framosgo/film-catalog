@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useMemo } from 'react'
-import type { Film } from '../types'
+import type { Film, FilmDetails } from '../types'
 
 export type AppContextType = {
   popularFilms?: Film[]
   topRatedFilms?: Film[]
   upcomingFilms?: Film[]
-  wishlist?: Film[]
+  filmDetails?: FilmDetails
 }
 
 const AppContext = createContext<AppContextType>({})

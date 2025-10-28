@@ -7,9 +7,6 @@ exports[`FilmDetailsPage > matches snapshot 1`] = `
   >
     Back to Home
   </div>
-  <h2>
-    Welcome to the Film Details Page
-  </h2>
   <div
     data-testid="mock-film-details"
   >

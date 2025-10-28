@@ -18,9 +18,7 @@ describe('HomePage', () => {
   it('renders heading, paragraph, and FilmCatalog', () => {
     render(<HomePage />)
 
-    expect(
-      screen.getByText('Welcome to the Film Catalog Page')
-    ).toBeInTheDocument()
+    expect(screen.getByText('Film Catalog')).toBeInTheDocument()
 
     expect(
       screen.getByText('Explore a wide range of films and their details.')

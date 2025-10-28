@@ -1,11 +1,23 @@
-import type { Movie, Film } from '../types'
+import type { Movie, Film, FilmDetails } from '../types'
 
-export const transformMoviesToMinimizedFilms = (movies: Movie[]): Film[] => {
-  return movies.map<Film>((movie) => ({
-    id: movie.id,
-    title: movie.title,
-    imageUrl: movie.poster_path
-      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-      : undefined,
-  }))
+const transformMovieToFilm = (movie: Movie): Film => ({
+  id: movie.id,
+  title: movie.title,
+  imageUrl: movie.poster_path
+    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+    : undefined,
+})
+
+export const transformMoviesToFilms = (movies: Movie[]): Film[] =>
+  movies.map<Film>(transformMovieToFilm)
+
+export const transformMovieToFilmDetails = (
+  movie?: Movie
+): FilmDetails | null => {
+  if (!movie) return null
+
+  return {
+    ...transformMovieToFilm(movie),
+    overview: movie.overview,
+  }
 }

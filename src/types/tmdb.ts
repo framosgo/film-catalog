@@ -6,19 +6,13 @@ export type Film = {
   imageUrl?: string
 }
 
-export type Movie = {
-  adult: boolean
-  backdrop_path: string | null
-  genre_ids: number[]
-  id: number
-  original_language: string
-  original_title: string
+export type FilmDetails = Film & {
   overview: string
-  popularity: number
+}
+
+export type Movie = {
+  id: number
+  overview: string
   poster_path: string | null
-  release_date: string
   title: string
-  video: boolean
-  vote_average: number
-  vote_count: number
 }

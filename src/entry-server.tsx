@@ -4,18 +4,15 @@ import { StaticRouter } from 'react-router'
 import { Router } from './router'
 import { AppProvider, type AppContextType } from './contexts/AppContext'
 
-type RenderProps = {
+type RenderData = {
   url: string
-}
-
-type RenderOptions = {
   serverData?: AppContextType
 }
 
-export function render({ url }: RenderProps, options?: RenderOptions) {
+export function render({ url, serverData }: RenderData) {
   return renderToString(
     <StrictMode>
-      <AppProvider value={{ ...options?.serverData }}>
+      <AppProvider value={{ ...serverData }}>
         <StaticRouter location={url}>
           <Router />
         </StaticRouter>

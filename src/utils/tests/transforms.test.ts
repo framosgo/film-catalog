@@ -1,7 +1,7 @@
-import { transformMoviesToMinimizedFilms } from '../transforms'
+import { transformMoviesToFilms } from '../transforms'
 import type { Movie, Film } from '../../types'
 
-describe('transformMoviesToMinimizedFilms', () => {
+describe('transformMoviesToFilms', () => {
   it('transforms movies correctly when poster_path exists', () => {
     const movies: Movie[] = [
       { id: 1, title: 'Inception', poster_path: '/inception.jpg' } as Movie,
@@ -25,7 +25,7 @@ describe('transformMoviesToMinimizedFilms', () => {
       },
     ]
 
-    expect(transformMoviesToMinimizedFilms(movies)).toEqual(expected)
+    expect(transformMoviesToFilms(movies)).toEqual(expected)
   })
 
   it('sets imageUrl as undefined when poster_path is missing', () => {
@@ -39,10 +39,10 @@ describe('transformMoviesToMinimizedFilms', () => {
       { id: 4, title: 'Tenet', imageUrl: undefined },
     ]
 
-    expect(transformMoviesToMinimizedFilms(movies)).toEqual(expected)
+    expect(transformMoviesToFilms(movies)).toEqual(expected)
   })
 
   it('returns an empty array when input is empty', () => {
-    expect(transformMoviesToMinimizedFilms([])).toEqual([])
+    expect(transformMoviesToFilms([])).toEqual([])
   })
 })

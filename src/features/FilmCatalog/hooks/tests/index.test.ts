@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { useGetFilmsByCategory } from '..'
 import { getMoviesByCategory } from '../../api'
-import { transformMoviesToMinimizedFilms } from '../../../../utils/transforms'
+import { transformMoviesToFilms } from '../../../../utils/transforms'
 import type { CategoryMovie, Film, Movie } from '../../../../types'
 
 vi.mock('../../api', () => ({
@@ -9,7 +9,7 @@ vi.mock('../../api', () => ({
 }))
 
 vi.mock('../../../../utils/transforms', () => ({
-  transformMoviesToMinimizedFilms: vi.fn(),
+  transformMoviesToFilms: vi.fn(),
 }))
 
 describe('useGetFilmsByCategory', () => {
@@ -38,9 +38,7 @@ describe('useGetFilmsByCategory', () => {
 
   it('should fetch and transform movies when hasPreloadedData is false', async () => {
     vi.mocked(getMoviesByCategory).mockResolvedValue(mockMovies)
-    vi.mocked(transformMoviesToMinimizedFilms).mockReturnValue(
-      mockTransformedFilms
-    )
+    vi.mocked(transformMoviesToFilms).mockReturnValue(mockTransformedFilms)
 
     const { result } = renderHook(() =>
       useGetFilmsByCategory(mockCategory, false)
@@ -51,12 +49,12 @@ describe('useGetFilmsByCategory', () => {
     })
 
     expect(getMoviesByCategory).toHaveBeenCalledWith(mockCategory)
-    expect(transformMoviesToMinimizedFilms).toHaveBeenCalledWith(mockMovies)
+    expect(transformMoviesToFilms).toHaveBeenCalledWith(mockMovies)
   })
 
   it('should handle API errors gracefully', async () => {
     vi.mocked(getMoviesByCategory).mockResolvedValue([])
-    vi.mocked(transformMoviesToMinimizedFilms).mockReturnValue([])
+    vi.mocked(transformMoviesToFilms).mockReturnValue([])
 
     const { result } = renderHook(() =>
       useGetFilmsByCategory(mockCategory, false)

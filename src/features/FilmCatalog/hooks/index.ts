@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { CategoryMovie, Film } from '../../../types'
 import { getMoviesByCategory } from '../api'
-import { transformMoviesToMinimizedFilms } from '../../../utils/transforms'
+import { transformMoviesToFilms } from '../../../utils/transforms'
 
 export const useGetFilmsByCategory = (
   category: CategoryMovie,
@@ -13,7 +13,7 @@ export const useGetFilmsByCategory = (
     if (!hasPreloadedData) {
       const getFilms = async () => {
         const movies = await getMoviesByCategory(category)
-        setFilms(transformMoviesToMinimizedFilms(movies))
+        setFilms(transformMoviesToFilms(movies))
       }
 
       getFilms()

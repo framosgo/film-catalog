@@ -5,7 +5,6 @@ export const FilmDetailsPage = () => {
   return (
     <>
       <BackHomeLink />
-      <h2>Welcome to the Film Details Page</h2>
       <FilmDetails />
     </>
   )

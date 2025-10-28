@@ -1,5 +1,5 @@
 export const ROUTES = {
   home: '/',
-  filmDetailsByID: '/film/:id',
+  filmDetailsByID: '/films/:id',
   wishlist: '/contact',
 }
