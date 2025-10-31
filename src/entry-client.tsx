@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router'
 import { Router } from './router'
 import './styles/base.scss'
 import { AppProvider, type AppContextType } from './contexts/AppContext'
-import { WishlistProvider } from './contexts/WishListContext'
+import { GameProvider } from './contexts/GameContext'
 
 const ssrData: AppContextType = window.__SSR_DATA__ || {}
 
@@ -12,11 +12,11 @@ hydrateRoot(
   document.getElementById('root') as HTMLElement,
   <StrictMode>
     <AppProvider value={ssrData}>
-      <WishlistProvider>
+      <GameProvider>
         <BrowserRouter>
           <Router />
         </BrowserRouter>
-      </WishlistProvider>
+      </GameProvider>
     </AppProvider>
   </StrictMode>
 )

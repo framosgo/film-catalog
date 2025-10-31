@@ -1,0 +1,82 @@
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &__avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0.25rem solid rgb(244, 161, 116);
+    height: 6rem;
+    width: 6rem;
+    background-color: rgb(249, 209, 187);
+    border-radius: 50%;
+    position: relative;
+
+    &__controls {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+
+      &__gain {
+        flex: 1;
+        display: flex;
+
+        &__coins {
+          flex: 1;
+        }
+
+        &__sanity {
+          flex: 1;
+        }
+      }
+      &__loss {
+        flex: 1;
+        display: flex;
+
+        &__coins {
+          flex: 1;
+        }
+
+        &__sanity {
+          flex: 1;
+        }
+      }
+    }
+
+    &__image {
+      height: 5rem;
+      width: auto;
+    }
+  }
+
+  &__points {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__coins {
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.5rem;
+  }
+
+  &__progressBar {
+    height: 0.5rem;
+    width: 3rem;
+    background-color: grey;
+    border-radius: 0.5rem;
+
+    &__content {
+      height: 0.5rem;
+      background-color: lightgreen;
+      border-radius: 0.5rem;
+    }
+  }
+}

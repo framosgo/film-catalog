@@ -1,0 +1,24 @@
+.player-group {
+  position: absolute;
+  display: flex;
+  height: 100%;
+  width: calc(100% - 2rem);
+  justify-content: center;
+  align-items: center;
+
+  &__team-a {
+    position: absolute;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__team-b {
+    position: absolute;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

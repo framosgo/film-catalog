@@ -1,18 +1,12 @@
-import { FilmCarousel } from '../../features/FilmCarousel'
-import { FilmWishlist } from '../../features/FilmWishlist'
+import { Players } from '../../features/Players'
+import './styles.scss'
 
 export const HomePage = () => {
   return (
-    <>
-      <h2>Film Catalog</h2>
+    <div className="home">
+      <h1>Halloween</h1>
       <p>Explore a wide range of films and their details.</p>
-
-      <section>
-        <FilmCarousel title="Popular Movies" category="popular" />
-        <FilmCarousel title="Top Rated Movies" category="top_rated" />
-        <FilmCarousel title="Upcoming Movies" category="upcoming" />
-      </section>
-      <FilmWishlist />
-    </>
+      <Players />
+    </div>
   )
 }
